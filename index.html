@@ -8,13 +8,12 @@
 <meta name="theme-color" content="#EEF2F3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+TC:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;500;700&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap">
 <style>
 :root{--ground:#EEF2F3;--ink:#0C2F3A;--muted:#4A626B;--line:#C5D1D5;--signal:#00A0A8;--signal-text:#00757C;--base:#0C2F3A}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#DCE3E6;color:var(--ink);font-family:'IBM Plex Sans TC','Noto Sans TC',system-ui,-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif}
+body{margin:0;background:#DCE3E6;color:var(--ink);font-family:'Noto Sans TC',system-ui,-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif}
 a{color:inherit;text-decoration:none}
 a:hover{color:var(--signal-text)}
 :focus-visible{outline:2px solid var(--signal-text);outline-offset:3px;border-radius:4px}
@@ -87,7 +86,8 @@ html[data-lang="en"] .ends{font-size:14px;letter-spacing:0}
 html[data-lang="en"] .save button{letter-spacing:0}html[data-lang="en"] .mid{padding:14px 0;gap:16px}
 @media (min-width:431px){body{padding:24px 0}.card{min-height:844px;border-radius:28px}}
 @media (max-width:359px){.card{padding:0 20px}.trace-wrap,.base{margin-left:-20px;margin-right:-20px}.base{padding-left:20px;padding-right:20px}.name-zh h1{font-size:72px}.name-en h1{font-size:48px;line-height:52px}.qr{width:104px;height:104px}.qr img{width:92px;height:92px}}
-@media (prefers-reduced-motion:reduce){.trace,.ch,.fade,.who,.hero-en>div:last-child,.name-zh .latin,.name-en .han,.skills li::before,.ends .to{animation:none}.pulse,.qr::after{display:none}.save button{transition:none}}
+@keyframes fadeonly{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ch,.fade,.who,.hero-en>div:last-child,.name-zh .latin,.name-en .han,.ends .to{animation-name:fadeonly}.skills li::before{animation:none}.pulse,.qr::after{display:none}.save button{transition:none}}
 </style>
 </head>
 <body>
@@ -164,7 +164,7 @@ html[data-lang="en"] .save button{letter-spacing:0}html[data-lang="en"] .mid{pad
     if(l!=='en') l='zh';
     root.setAttribute('data-lang',l); root.lang=l==='en'?'en':'zh-Hant'; document.title=titles[l];
     buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l));});
-    if(remember){try{localStorage.setItem('card-lang',l);}catch(e){} try{history.replaceState(null,'',l==='en'?'#en':'#zh');}catch(e){}}
+    if(remember){try{localStorage.setItem('card-lang',l);}catch(e){} if(location.protocol!=='file:'){try{history.replaceState(null,'',l==='en'?'#en':'#zh');}catch(e){}}}
   }
   var saved=null; try{saved=localStorage.getItem('card-lang');}catch(e){}
   var hash=location.hash.replace('#','');
